@@ -262,7 +262,7 @@ GRANT ALL ON TABLE schema.tabla TO divsistemas WITH GRANT OPTION;
 
 ```
 
-## Desconectar Todos los usuarios de una Base de Datos y eliminar la Base de Datos
+## Triggers
 
 ```
 #!postgreSQL
@@ -308,7 +308,7 @@ CREATE TRIGGER name_trigger
 
 ```
 
-
+## Desconectar Todos los usuarios de una Base de Datos y eliminar la Base de Datos
 
 ```
 #!postgreSQL
