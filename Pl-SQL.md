@@ -220,48 +220,6 @@ END LOOP;
 
 
 
-*Al crear una Tabla en la base de datos se utiliza la siguiente estructura de Base
-```
-#!sql
-/*
-
-Remplazar con ctrl + f en un editor de texto
-
-*- schema
-
-*- tabla
-
-*/
-
-CREATE TABLE schema.tabla
-(
-  id serial NOT NULL,
-  /*
-  Campos
-  */
-  usuario_ini_id integer NOT NULL,
-  fecha_ini date NOT NULL DEFAULT (now())::timestamp(0) without time zone,
-  usuario_act_id integer NOT NULL,
-  fecha_act date NOT NULL DEFAULT (now())::timestamp(0) without time zone,
-  estatus character varying(1) NOT NULL DEFAULT 'A'::character varying,
-  CONSTRAINT tabla_pkey PRIMARY KEY (id),
-  CONSTRAINT tabla_usuario_act_id_fk2 FOREIGN KEY (usuario_act_id)
-      REFERENCES seguridad.usergroups_user (id) MATCH SIMPLE
-      ON UPDATE NO ACTION ON DELETE NO ACTION,
-  CONSTRAINT tabla_usuario_ini_id_fk1 FOREIGN KEY (usuario_ini_id)
-      REFERENCES seguridad.usergroups_user (id) MATCH SIMPLE
-      ON UPDATE NO ACTION ON DELETE NO ACTION,
-  CONSTRAINT tabla_id_nombre_codigo_key UNIQUE (id, nombre, abreviatura)
-);
-
-ALTER TABLE schema.tabla
-  OWNER TO postgres;
-GRANT ALL ON TABLE schema.tabla TO postgres WITH GRANT OPTION;
-GRANT ALL ON TABLE schema.tabla TO divsistemas WITH GRANT OPTION;
-
-
-```
-
 ## Triggers
 
 ```
