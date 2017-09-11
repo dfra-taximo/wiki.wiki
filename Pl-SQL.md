@@ -212,6 +212,10 @@ FOR i IN REVERSE 10..1 BY 2 LOOP
     -- i will take on the values 10,8,6,4,2 within the loop
 END LOOP;
 
+FOR row IN SELECT * FROM table_name LOOP
+    -- i will take on the values 10,8,6,4,2 within the loop
+END LOOP;
+
 ```
 
 
@@ -259,6 +263,51 @@ GRANT ALL ON TABLE schema.tabla TO divsistemas WITH GRANT OPTION;
 ```
 
 ## Desconectar Todos los usuarios de una Base de Datos y eliminar la Base de Datos
+
+```
+#!postgreSQL
+
+DROP TRIGGER name_trigger ON schema.table;
+
+DROP FUNCTION schema.name_function_trigger();
+
+-- Función que será ejecutada por el trigger
+CREATE OR REPLACE FUNCTION sistema.generar_codigo_ticket()
+  RETURNS trigger AS
+$BODY$
+DECLARE
+    variable_v TYPE := 0;
+BEGIN
+  --  Los triggers poseen variables con valores ya definidos como son NEW, OLD, TG_OP, etc...
+  /*
+   * Los valores NOW y OLD existen dependiendo de la acción que ejecuta el trigger y son un objeto con los campos de la consulta, NEW posee los nuevos valores y OLD los valores anteriores o actuales, 
+   * Ejemplo de cuando se usan cada uno:
+   * en INSERT, NEW posee los campos a insertar pero OLD es null
+   * en DELETE, OLD posee los campos eliminados pero NEW es null
+   * en UPDATE, NEW posee los nuevos valores a insertar mientras que OLD posee los valores actuales de la tabla
+   * 
+   * Algo importante es que estas reglas tambien son afectadas por el momento definido de la acción, AFTER y BEFORE.
+   */
+    IF (TG_OP = 'INSERT') THEN
+       SELECT COUNT(id) INTO v_consecutivo FROM sistema.ticket t WHERE fecha_ini::date = to_char(NEW.fecha_ini, 'YYYY-MM-DD')::date;
+       NEW.codigo := TO_CHAR(NEW.fecha_ini,'YYMMDD')||lpad(v_consecutivo::TEXT,4,'0');
+    END IF;
+    RETURN NEW;
+END;
+$BODY$
+  LANGUAGE plpgsql VOLATILE
+  COST 100;
+
+-- Definición del Trigger
+CREATE TRIGGER name_trigger
+  AFTER INSERT
+  ON schema.table
+  FOR EACH ROW
+  EXECUTE PROCEDURE schema.name_function_trigger();
+
+
+```
+
 
 
 ```
