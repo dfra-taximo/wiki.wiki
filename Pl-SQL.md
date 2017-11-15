@@ -1,5 +1,10 @@
 # Bases para Postgresql:
- 
+## MetaData
+```
+SELECT table_schema, table_name, column_name, data_type, is_nullable FROM information_schema.columns 
+
+WHERE  table_schema NOT ILIKE 'pg_%' AND table_schema != 'information_schema' AND table_name != 'pg_stat_statements' 
+```
 ## Procedimientos Almacenados: 
  
  * Estructura Base
